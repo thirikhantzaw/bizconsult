@@ -30,3 +30,27 @@ class ServiceModel(models.Model):
 
     def __str__(self):
         return self.tag
+    
+class FeaturesModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tag = RichTextField(null=True, blank=True)
+    a = RichTextField(null=True, blank=True)
+    b = RichTextField(null=True, blank=True)
+    c = RichTextField(null=True, blank=True)
+    linka = models.URLField(null=True, blank=True)
+    linkb = models.URLField(null=True, blank=True)
+
+    def __str__(self):
+        return self.tag
+    
+class QuoteModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tag = RichTextField(null=True, blank=True)
+    a = RichTextField(null=True, blank=True)
+    b = RichTextField(null=True, blank=True)
+    c = RichTextField(null=True, blank=True)
+    linka = models.URLField(null=True, blank=True)
+    linkb = models.URLField(null=True, blank=True)
+
+    def __str__(self):
+        return self.tag

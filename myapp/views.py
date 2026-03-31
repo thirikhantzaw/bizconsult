@@ -24,14 +24,16 @@ def ServicePage(request):
     return render(request, 'service.html', context)
 
 def FeaturesPage(request):
+    features = FeaturesModel.objects.all()
     context = {
-        
+        'features' : features
     }
     return render(request, 'features.html', context)
 
 def QuotePage(request):
+    quote = QuoteModel.objects.all()
     context = {
-        
+        'features' : quote
     }
     return render(request, 'quote.html', context)
 
