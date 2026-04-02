@@ -46,11 +46,47 @@ class FeaturesModel(models.Model):
 class QuoteModel(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tag = RichTextField(null=True, blank=True)
-    a = RichTextField(null=True, blank=True)
-    b = RichTextField(null=True, blank=True)
-    c = RichTextField(null=True, blank=True)
-    linka = models.URLField(null=True, blank=True)
-    linkb = models.URLField(null=True, blank=True)
+    title = RichTextField(null=True, blank=True)
+    link = models.URLField(null=True, blank=True)
+
+    def __str__(self):
+        return self.tag
+    
+
+class TeamModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tag = RichTextField(null=True, blank=True)
+    title = RichTextField(null=True, blank=True)
+    link = models.URLField(null=True, blank=True)
+
+    def __str__(self):
+        return self.tag
+    
+
+class TestimonialModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tag = RichTextField(null=True, blank=True)
+    title = RichTextField(null=True, blank=True)
+    link = models.URLField(null=True, blank=True)
+
+    def __str__(self):
+        return self.tag
+    
+
+class Page404Model(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tag = RichTextField(null=True, blank=True)
+    title = RichTextField(null=True, blank=True)
+    link = models.URLField(null=True, blank=True)
+
+    def __str__(self):
+        return self.tag
+    
+class ContactModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tag = RichTextField(null=True, blank=True)
+    title = RichTextField(null=True, blank=True)
+    link = models.URLField(null=True, blank=True)
 
     def __str__(self):
         return self.tag

@@ -33,31 +33,34 @@ def FeaturesPage(request):
 def QuotePage(request):
     quote = QuoteModel.objects.all()
     context = {
-        'features' : quote
+        'quote' : quote
     }
     return render(request, 'quote.html', context)
 
 def TeamPage(request):
+    team = TeamModel.objects.all()
     context = {
-        
+        'team' : team
     }
     return render(request, 'team.html', context)
 
 def TestimonialPage(request):
+    testimonial = TestimonialModel.objects.all()
     context = {
-        
+        'testimonial' : testimonial
     }
     return render(request, 'testimonial.html', context)
 
 def PagePage(request):
-
+    page404 = Page404Model.objects.all()
     context = {
-        
+        'page404' : page404
     }
     return render(request, '404.html', context)
 
 def ContactPage(request):
+    contact = ContactModel.objects.all()
     context = {
-        
+        'contact' : contact
     }
     return render(request, 'contact.html', context)
