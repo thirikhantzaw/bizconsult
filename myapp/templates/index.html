@@ -2,7 +2,7 @@
 
 {% block body %}
 
-<!-- Navbar & Hero Start -->
+
 <div class="container-xxl bg-white p-0">
     <div id="spinner"
         class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
@@ -63,7 +63,67 @@
             </div>
         </div>
     </div>
+    <!-- Navbar & Hero End -->
+
+    <!-- About Start -->
+    <div class="container-xxl py-6">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                {% for i in heroabout %}
+                <div class="col-lg-6 wow zoomIn" data-wow-delay="0.1s">
+                    <img class="img-fluid" src="{{i.image.url}}">
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="d-inline-block border rounded-pill text-primary px-4 mb-3">{{i.tag|safe}}</div>
+                    <h2 class="mb-4">{{i.title|safe}}</h2>
+                    <p class="mb-4">{{i.dec|safe}}</p>
+                    {% endfor %}
+
+                    {% for i in heroaboutbusiness %}
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 d-flex">
+                            <div class="flex-shrink-0 btn-lg-square rounded-circle bg-primary">
+                                <i class="fa fa-user-tie text-white"></i>
+                            </div>
+
+                            <div class="ms-4">
+                                <h6>{{i.tag|safe}}</h6>
+                                <span>{{i.title|safe}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    <a class="btn btn-primary rounded-pill py-3 px-5 mt-2" href="">Read More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+    <!-- Newsletter Start -->
+    <div class="container-xxl bg-primary my-6 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container px-lg-5">
+            <div class="row align-items-center" style="height: 250px;">
+                {% for i in nwesletter %}
+                <div class="col-12 col-md-6">
+                    <h3 class="text-white">{{i.tag|safe}}</h3>
+                    <small class="text-white">{{i.title|safe}}</small>
+                    <div class="position-relative w-100 mt-3">
+                        <input class="form-control border-0 rounded-pill w-100 ps-4 pe-5" type="text"
+                            placeholder="Enter Your Email" style="height: 48px;">
+                        <button type="button" class="btn shadow-none position-absolute top-0 end-0 mt-1 me-2"><i
+                                class="fa fa-paper-plane text-primary fs-4"></i></button>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center mb-n5 d-none d-md-block">
+                    <img class="img-fluid mt-5" style="max-height: 250px;" src="{{i.image.url}}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <!-- Newsletter End -->
 </div>
-<!-- Navbar & Hero End -->
+
 
 {% endblock %}

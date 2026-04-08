@@ -4,8 +4,14 @@ from .models import *
 
 def HomePage(request):
     hero = HeroModel.objects.all()
+    heroabout = HeroAboutModel.objects.all()
+    heroaboutbusiness = HeroAboutBusinessModel.objects.all()
+    newsletter = NewsletterModel.objects.all()
     context = {
-        'hero' : hero
+        'hero' : hero,
+        'heroabout' : heroabout,
+        'heroaboutbusiness' : heroaboutbusiness,
+        'newsletter' : newsletter
     }
     return render(request, 'index.html', context)
 

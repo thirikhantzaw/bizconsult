@@ -13,6 +13,33 @@ class HeroModel(models.Model):
     def __str__(self):
         return self.tag
     
+class HeroAboutModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    image = models.ImageField(upload_to='HeroAbout/', null=True, blank=True)
+    tag = RichTextField()
+    title = RichTextField()
+    dec = RichTextField()
+
+    def __str__(self):
+        return self.tag
+    
+class HeroAboutBusinessModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    tag = RichTextField()
+    title = RichTextField()
+
+    def __str__(self):
+        return self.tag
+    
+class NewsletterModel(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    image = models.ImageField(upload_to='HeroAbout/', null=True, blank=True)
+    tag = RichTextField()
+    title = RichTextField()
+
+    def __str__(self):
+        return self.tag
+    
 class AboutUsModel(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     tag = RichTextField(null=True, blank=True)
